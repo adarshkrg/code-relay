@@ -1,0 +1,9 @@
+[
+  {"invoice_id":"inv-correct-001","scenario":"Correct invoice","expected_classification":"MATCHED","expected_findings":[]},
+  {"invoice_id":"inv-amount-002","scenario":"Incorrect invoice amount","expected_classification":"NEEDS_INVESTIGATION","expected_findings":["UNIT_PRICE_MISMATCH"]},
+  {"invoice_id":"inv-duplicate-003","scenario":"Duplicate invoice","expected_classification":"NEEDS_INVESTIGATION","expected_findings":["POSSIBLE_DUPLICATE_INVOICE"]},
+  {"invoice_id":"inv-vendor-004","scenario":"Vendor mismatch","expected_classification":"NEEDS_INVESTIGATION","expected_findings":["VENDOR_MISMATCH"]},
+  {"invoice_id":"inv-quantity-005","scenario":"Quantity mismatch","expected_classification":"NEEDS_INVESTIGATION","expected_findings":["INVOICE_PO_QUANTITY_MISMATCH","INVOICE_GRN_QUANTITY_MISMATCH"]},
+  {"invoice_id":"inv-no-grn-006","scenario":"Missing GRN","expected_classification":"REJECTED_OR_BLOCKED","expected_findings":["GOODS_RECEIPT_MISSING"]},
+  {"invoice_id":"inv-incomplete-007","scenario":"Incomplete invoice","expected_classification":"REJECTED_OR_BLOCKED","expected_findings":["MISSING_INFORMATION"]}
+]

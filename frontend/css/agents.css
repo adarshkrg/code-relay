@@ -1,0 +1,237 @@
+
+/* =========================
+   AI AGENT PANEL
+========================= */
+
+.agent-panel {
+  margin-top: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.agent-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(94, 226, 192, .45),
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* =========================
+   AGENT RESULTS
+========================= */
+
+.agent-results {
+  margin-top: 17px;
+  animation: fadeIn .3s ease;
+}
+
+/* =========================
+   AGENT LIST
+========================= */
+
+.agent-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(210px, 100%), 1fr)
+  );
+
+  gap: 12px;
+}
+
+.agent-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding: 15px;
+
+  border: 1px solid var(--line);
+  border-radius: 11px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(23, 40, 60, .95),
+    rgba(13, 26, 41, .95)
+  );
+
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+
+  transition:
+    border-color .2s ease,
+    transform .2s ease,
+    background .2s ease;
+}
+
+.agent-list li:hover {
+  border-color: rgba(94, 226, 192, .4);
+  background: #172b40;
+  transform: translateY(-2px);
+}
+
+.agent-list small {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 450;
+  line-height: 1.6;
+}
+
+/* =========================
+   AGENT STATUS INDICATORS
+========================= */
+
+.agent-list .status.VERIFIED,
+.agent-list .status.COMPLETED {
+  background: rgba(29, 105, 82, .22);
+  color: var(--teal);
+  border: 1px solid rgba(94, 226, 192, .22);
+}
+
+.agent-list .status.SIMULATED {
+  background: rgba(34, 72, 114, .28);
+  color: #8fd3ff;
+  border: 1px solid rgba(143, 211, 255, .28);
+}
+
+.scenario-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+
+.scenario-chip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 11px;
+  background: rgba(18, 34, 52, .8);
+  color: var(--muted-light);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+
+.scenario-chip:hover {
+  border-color: var(--teal);
+  color: var(--text);
+  background: rgba(25, 48, 72, .95);
+}
+
+.agent-list .status.MISMATCH,
+.agent-list .status.REQUIRES_REVIEW {
+  background: rgba(125, 43, 55, .22);
+  color: var(--red);
+  border: 1px solid rgba(255, 133, 142, .22);
+}
+
+/* =========================
+   INVOICE UPLOAD
+========================= */
+
+#upload-form {
+  margin: 19px 0 7px;
+  padding: 17px;
+
+  border: 1px dashed #405873;
+  border-radius: 11px;
+
+  background: rgba(12, 24, 38, .65);
+
+  transition:
+    border-color .2s ease,
+    background .2s ease;
+}
+
+#upload-form:hover {
+  border-color: var(--teal);
+  background: rgba(20, 42, 55, .55);
+}
+
+#invoice-file {
+  display: block;
+  width: 100%;
+  font-size: 11px;
+  color: var(--muted-light);
+  cursor: pointer;
+}
+
+#invoice-file::file-selector-button {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+
+  padding: 9px 13px;
+  margin-right: 12px;
+
+  background: #22364d;
+  color: var(--text);
+
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+#invoice-file::file-selector-button:hover {
+  background: #304b66;
+  border-color: var(--teal);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
+
+@media (max-width: 600px) {
+  .agent-panel {
+    margin-top: 15px;
+  }
+
+  .agent-list {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .agent-list li {
+    padding: 13px;
+  }
+
+  #upload-form {
+    padding: 14px;
+  }
+}

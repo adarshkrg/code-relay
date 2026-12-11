@@ -1,0 +1,123 @@
+
+/* =========================
+   REVIEWER AUTHENTICATION
+========================= */
+
+.reviewer-login {
+  margin: 19px 0 8px;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: linear-gradient(
+    145deg,
+    rgba(23, 40, 60, .8),
+    rgba(13, 26, 41, .85)
+  );
+}
+
+.reviewer-login .input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reviewer-login input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.reviewer-login input:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(94, 226, 192, .1);
+}
+
+.reviewer-login .button {
+  flex-shrink: 0;
+}
+
+/* =========================
+   REVIEWER STATUS
+========================= */
+
+.reviewer-state-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 15px;
+  margin-top: 13px;
+
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(12, 24, 38, .75);
+}
+
+.reviewer-state-row .muted {
+  margin: 7px 0 12px;
+  line-height: 1.6;
+}
+
+/* =========================
+   APPROVAL ACTION STATES
+========================= */
+
+.approval-actions .button {
+  transition: all .2s ease;
+}
+
+.approval-actions .button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none;
+  box-shadow: none;
+}
+
+.approval-actions .button:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.approval-actions .primary:not(:disabled):hover {
+  box-shadow: 0 4px 14px rgba(94, 226, 192, .15);
+}
+
+.approval-actions .danger:not(:disabled):hover {
+  border-color: rgba(255, 133, 142, .4);
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 540px) {
+  .reviewer-login {
+    padding: 14px;
+    margin-top: 15px;
+  }
+
+  .reviewer-login .input-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .reviewer-login input {
+    width: 100%;
+    flex: 1 1 auto;
+  }
+
+  .reviewer-login .button {
+    width: 100%;
+    min-height: 42px;
+  }
+
+  .reviewer-state-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding: 13px;
+  }
+
+  .approval-actions {
+    gap: 7px;
+  }
+}

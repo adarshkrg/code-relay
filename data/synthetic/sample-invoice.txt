@@ -1,0 +1,8 @@
+Vendor ID: ven-syn-001
+Invoice Number: INV-SYN-DEMO-9001
+Invoice Date: 2026-10-04
+PO Number: PO-SYN-001
+Item: SKU: SKU-SYN-A | Description: Synthetic sensor module | Quantity: 10 | Unit Price: INR 100.00 | Tax: INR 180.00
+Subtotal: INR 1,000.00
+Tax: INR 180.00
+Total: INR 1,180.00
