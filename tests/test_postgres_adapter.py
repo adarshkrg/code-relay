@@ -45,6 +45,9 @@ def test_translate_sql_handles_placeholders_insert_ignore_and_audit_returning():
     literal_sql, _ = translate_sql("SELECT '?' FROM vendors WHERE vendor_id=?")
     assert literal_sql == "SELECT '?' FROM vendors WHERE vendor_id=%s"
 
+    role_sql, _ = translate_sql("UPDATE agent_workflow_states SET current_role=? WHERE run_id=?")
+    assert role_sql == 'UPDATE agent_workflow_states SET "current_role"=%s WHERE run_id=%s'
+
 
 def test_db_row_supports_dict_index_and_unpacking():
     row = DbRow(["sequence", "entry_hash"], [7, "abc123"])

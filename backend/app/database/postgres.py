@@ -12,6 +12,7 @@ POSTGRES_SCHEMA_VERSION = 2
 
 _INSERT_OR_IGNORE_RE = re.compile(r"^\s*INSERT\s+OR\s+IGNORE\s+INTO\s+", re.IGNORECASE)
 _AUDIT_INSERT_RE = re.compile(r"^\s*INSERT\s+INTO\s+audit_logs\b", re.IGNORECASE)
+_CURRENT_ROLE_RE = re.compile(r'(?<!")(?<![A-Za-z0-9_])current_role(?!")(?![A-Za-z0-9_])')
 
 POSTGRES_SCHEMA = """
 CREATE TABLE IF NOT EXISTS schema_metadata (
@@ -162,7 +163,7 @@ CREATE TABLE IF NOT EXISTS audit_legacy_boundaries (
 CREATE TABLE IF NOT EXISTS agent_workflow_states (
     run_id TEXT PRIMARY KEY REFERENCES reconciliation_runs(run_id) ON DELETE CASCADE,
     status TEXT NOT NULL CHECK (status IN ('RUNNING', 'COMPLETED', 'BLOCKED')),
-    current_role TEXT,
+    "current_role" TEXT,
     attempt INTEGER NOT NULL DEFAULT 1,
     error_code TEXT,
     result_json TEXT,
@@ -284,6 +285,7 @@ def translate_sql(sql: str) -> tuple[str, bool]:
             out.append(ch)
         i += 1
     translated = "".join(out)
+    translated = _CURRENT_ROLE_RE.sub('"current_role"', translated)
     if is_insert_ignore and "ON CONFLICT" not in translated.upper():
         translated = f"{translated.rstrip().rstrip(';')} ON CONFLICT DO NOTHING"
     returns_audit_id = bool(_AUDIT_INSERT_RE.match(translated) and "RETURNING" not in translated.upper())

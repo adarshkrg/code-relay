@@ -1,0 +1,18 @@
+# Deploy frontend-only static assets on Vercel; keep Python/MCP/DB out of Vercel build detection.
+.git/
+.venv/
+.pytest_cache/
+__pycache__/
+*.py
+*.pyc
+.env*
+backend/
+mcp_server/
+agents/
+skills/
+tests/
+data/
+docs/
+requirements*.txt
+render.yaml
+scripts/set-supabase-env.ps1

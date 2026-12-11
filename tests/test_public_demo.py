@@ -96,21 +96,31 @@ def test_public_demo_cors_and_frontend_config(database, monkeypatch):
     )
     assert "access-control-allow-origin" not in disallowed.headers
 
-    # Verify vercel build config generator produces safe JS config without secrets
+    # Verify vercel.json disables FastAPI framework auto-detection and .vercelignore excludes Python services
+    vercel_cfg = json.loads(Path("vercel.json").read_text(encoding="utf-8"))
+    assert vercel_cfg.get("framework") is None
+    assert "framework" in vercel_cfg
+    assert vercel_cfg.get("outputDirectory") == "frontend"
+    vercel_ignore = Path(".vercelignore").read_text(encoding="utf-8")
+    for excluded in ("backend/", "mcp_server/", "requirements*.txt"):
+        assert excluded in vercel_ignore
+
+    # Verify vercel build config generator supports both VITE_API_BASE_URL and BHARATOPS_API_BASE_URL
     script = Path("scripts/build-vercel-config.mjs").resolve()
     config_file = Path("frontend/js/config.js").resolve()
     original_config = config_file.read_text(encoding="utf-8")
     try:
-        proc = subprocess.run(
-            ["node", str(script)],
-            env={**subprocess.os.environ, "BHARATOPS_API_BASE_URL": "https://bharatops-api.onrender.com/"},
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-        assert "https://bharatops-api.onrender.com" in proc.stdout
-        generated = config_file.read_text(encoding="utf-8")
-        assert 'apiBaseUrl: "https://bharatops-api.onrender.com"' in generated
+        for env_key in ("VITE_API_BASE_URL", "BHARATOPS_API_BASE_URL"):
+            proc = subprocess.run(
+                ["node", str(script)],
+                env={**subprocess.os.environ, env_key: "https://bharatops-api.onrender.com/"},
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            assert "https://bharatops-api.onrender.com" in proc.stdout
+            generated = config_file.read_text(encoding="utf-8")
+            assert 'apiBaseUrl: "https://bharatops-api.onrender.com"' in generated
     finally:
         config_file.write_text(original_config, encoding="utf-8")
 

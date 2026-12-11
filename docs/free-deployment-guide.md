@@ -47,9 +47,13 @@ Follow these steps to deploy the synthetic-only public demo across **Supabase Fr
 
 ## 3. Deploy Static Frontend on Vercel Hobby
 
-1. In **Vercel**, import the same GitHub repository (framework preset: **Other**; uses [vercel.json](../vercel.json)).
+1. In **Vercel**, import the same GitHub repository:
+   - **Root Directory**: `.` (repository root / leave blank — `.vercelignore` excludes `backend/`, `mcp_server/`, and `requirements*.txt` so Vercel never detects FastAPI)
+   - **Framework Preset**: `Other` (enforced by `"framework": null` in [vercel.json](../vercel.json))
+   - **Build Command**: `node scripts/build-vercel-config.mjs` (read from `vercel.json`)
+   - **Output Directory**: `frontend` (read from `vercel.json`)
 2. Add this **Environment Variable** in Vercel:
-   - `BHARATOPS_API_BASE_URL` = `https://<your-render-service>.onrender.com` (no trailing slash).
+   - `VITE_API_BASE_URL` = `https://<your-render-service>.onrender.com` (no trailing slash; `BHARATOPS_API_BASE_URL` is also supported).
 3. Deploy. Vercel runs `node scripts/build-vercel-config.mjs` to generate `frontend/js/config.js` and publishes `frontend/`.
 4. Copy the final `https://<your-vercel-domain>.vercel.app` URL back into Render's `BHARATOPS_CORS_ORIGINS` and redeploy Render if the domain changed.
 

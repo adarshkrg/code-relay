@@ -1,9 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const rawUrl = (process.env.BHARATOPS_API_BASE_URL || "").trim().replace(/\/+$/, "");
+const rawUrl = (process.env.VITE_API_BASE_URL || process.env.BHARATOPS_API_BASE_URL || "")
+  .trim()
+  .replace(/\/+$/, "");
+
 if (rawUrl && !/^https?:\/\/[^/\s]+/i.test(rawUrl)) {
-  console.error("Invalid BHARATOPS_API_BASE_URL; expected an http(s) origin.");
+  console.error("Invalid API base URL (VITE_API_BASE_URL / BHARATOPS_API_BASE_URL); expected an http(s) origin.");
   process.exit(1);
 }
 
